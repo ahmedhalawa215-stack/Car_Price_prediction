@@ -6,7 +6,7 @@ An end-to-end machine learning project that estimates the market price of a used
 
 Try the deployed application:
 
-**[CarPrice AI – Used Car Price Prediction](https://carpriceprediction8.streamlit.app/)**
+**[CarPrice AI – Used Car Price Prediction](https://carpriceprediction10.streamlit.app/)**
 
 Enter a vehicle's specifications to receive an estimated used-car price. The prediction is an estimate based on the trained model, not a guaranteed market price.
 
