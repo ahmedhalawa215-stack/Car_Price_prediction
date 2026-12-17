@@ -156,3 +156,27 @@ Car_Price_prediction/
 - The Streamlit application uses the exported XGBoost model and fitted preprocessing object; it does not retrain the model when a user makes a prediction.
 - The model files are stored in `streamlit/Car_price_model/`.
 - The deployed application is hosted on Streamlit Community Cloud.
+
+## Contributions
+
+### Ahmed Tamer
+
+- Performed data understanding and exploratory data analysis (EDA).
+- Worked on data cleaning and feature engineering.
+- Prepared the data through categorical encoding and preprocessing.
+- Contributed to the train/test split and XGBoost model development.
+
+### Ahmed Halawa
+
+- Developed and compared additional regression models.
+- Evaluated model performance using MAE, RMSE, and R².
+- Performed hyperparameter tuning using `RandomizedSearchCV`.
+- Contributed to selecting the final model and preparing it for deployment.
+
+### Streamlit Application — Ahmed Tamer
+
+- Designed and implemented the Streamlit application interface.
+- Built the vehicle showcase cards and preset selection functionality.
+- Implemented the vehicle specification form and connected it to the prediction inference function.
+- Added the estimated price display, expected price range, and vehicle usage metrics.
+- Developed the application's custom styling and image presentation.
