@@ -4,9 +4,9 @@ import streamlit as st
 
 from model.predict import inference, load_metadata
 
-TEST_R2 = 0.8567
-TEST_MAE = 2895.0
-TEST_RMSE = 4618.0
+TEST_R2 = 0.8577
+TEST_MAE = 2881.33
+TEST_RMSE = 4551.04
 
 ASSETS_DIR = Path(__file__).resolve().parent / "assets" / "cars"
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
