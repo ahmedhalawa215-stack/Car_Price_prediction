@@ -5,10 +5,10 @@ import joblib
 import xgboost as xgb
 
 # Load Model Components
-preprocessor = joblib.load("car_price_model/preprocessor.pkl")
+preprocessor = joblib.load("Car_price_model/preprocessor.pkl")
 
 model = xgb.XGBRegressor()
-model.load_model("car_price_model/xgboost_model.json")
+model.load_model("Car_price_model/xgboost_model.json")
 
 # Page Configuration
 st.set_page_config(
