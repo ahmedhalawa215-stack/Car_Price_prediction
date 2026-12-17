@@ -15,7 +15,7 @@ MODEL_PATH = MODEL_DIR / "xgboost_model.json"
 
 
 # Reference information
-REFERENCE_YEAR = 2022
+REFERENCE_YEAR = 2026
 MIN_PRICE = 500
 
 
@@ -103,7 +103,12 @@ def inference(payload):
     # Convert year to car_age
     car_age = REFERENCE_YEAR - int(payload["year"])
 
-    # Prepare input data
+    # Calculate miles_per_year
+    miles_per_year = (
+        float(payload["odometer"]) / max(car_age, 1)
+    )
+
+    # Prepare all 13 input features
     input_data = pd.DataFrame([{
         "manufacturer": payload["manufacturer"],
         "condition": payload["condition"],
@@ -116,7 +121,8 @@ def inference(payload):
         "type": payload["type"],
         "paint_color": payload["paint_color"],
         "state": payload["state"],
-        "car_age": car_age
+        "car_age": car_age,
+        "miles_per_year": miles_per_year
     }])
 
     # Apply preprocessing
