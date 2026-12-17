@@ -1,6 +1,6 @@
 # Used Car Price Prediction
 
-An end-to-end machine learning project that estimates the market price of a used vehicle from its specifications. It includes data analysis, feature engineering, preprocessing, regression model comparison, hyperparameter tuning, and an interactive Streamlit application powered by XGBoost.
+An end-to-end machine learning project that estimates the market price of a used vehicle from its specifications. It includes data understanding, exploratory data analysis, feature engineering, preprocessing, regression model comparison, hyperparameter tuning, and an interactive Streamlit application powered by XGBoost.
 
 ## Live Demo
 
@@ -27,42 +27,74 @@ The model predicts a used car's price using vehicle information such as:
 - State
 - Car age
 
-The target variable is `price`. The project uses a sample of 100,000 records from the Craigslist used-vehicles dataset.
+The target variable is `price`. The project uses a reproducible sample of 100,000 records from the Craigslist used-vehicles dataset.
 
 ## Dataset
 
-- **Source:** [Craigslist Used Cars EDA – Hugging Face](https://huggingface.co/datasets/Yoad22/craigslist-used-cars-eda)
-- **File used in this repository:** `data/vehicles_dataset.csv`
+- **Original source:** [Craigslist Used Cars EDA – Hugging Face](https://huggingface.co/datasets/Yoad22/craigslist-used-cars-eda)
+- **Dataset file loaded by the notebook:** `vehicles_clean.csv`
+- **Loading method:** The notebook reads the dataset directly from Hugging Face using the `hf://` URL. This keeps the data-loading process consistent across local environments, Kaggle, and Google Colab, without requiring a separate manual download in each environment.
+- **Repository CSV copy:** `data/vehicles_dataset.csv` is included as a convenient local copy/reference. It is not the source used by the notebook's default data-loading cell.
 - **Target:** `price`
+- **Sample size:** 100,000 rows, selected with `random_state=42`
+
+The notebook's Hugging Face loading step requires an internet connection and the `huggingface_hub` dependency listed in `requirements.txt`.
 
 ## Project Workflow
 
-The notebook `NoteBooks/car-price-prediction.ipynb` documents the project workflow:
+The notebook `NoteBooks/car-price-prediction.ipynb` documents the complete workflow:
 
-1. Importing the required libraries and loading the dataset.
-2. Exploratory Data Analysis (EDA) and data visualization.
+1. Importing the required libraries and loading the dataset directly from Hugging Face.
+2. Data understanding and exploratory data analysis (EDA), including statistical summaries and visualizations.
 3. Feature engineering, including deriving car age from the vehicle year.
-4. Data preprocessing using a `ColumnTransformer`, `OneHotEncoder`, and `StandardScaler`.
-5. Training and comparing regression models:
+4. Splitting the data into training and testing sets.
+5. Data preprocessing using a `ColumnTransformer`, `OneHotEncoder`, and `StandardScaler`.
+6. Training and comparing baseline regression models:
    - Linear Regression
    - Decision Tree Regressor
    - Random Forest Regressor
    - Gradient Boosting Regressor
    - XGBoost Regressor
-6. Hyperparameter tuning and model evaluation.
-7. Exporting the trained model and preprocessing component for inference.
+7. Hyperparameter tuning for the tree-based models using `RandomizedSearchCV` with 3-fold cross-validation.
+8. Evaluating the tuned models on the held-out test set and comparing their performance.
+9. Exporting the selected XGBoost model and preprocessing component for inference.
 
 ## Model Performance
 
-The final tuned XGBoost model was evaluated on the held-out test set. The recorded results are:
+All results below are taken from the executed notebook. The dataset sample contains 100,000 rows and the models are evaluated on the same held-out test set.
+
+### Baseline Model Comparison
+
+| Model | Test MAE | Test RMSE | Test R² |
+|---|---:|---:|---:|
+| Random Forest | 2,811.23 | 4,700.22 | 0.8482 |
+| XGBoost | 3,199.17 | 4,951.75 | 0.8315 |
+| Gradient Boosting | 3,871.05 | 5,807.20 | 0.7683 |
+| Decision Tree | 3,669.71 | 6,407.39 | 0.7179 |
+| Linear Regression | 4,594.67 | 6,474.27 | 0.7120 |
+
+### Tuned Model Comparison
+
+Hyperparameter tuning was performed with `RandomizedSearchCV` (20 parameter samples and 3-fold cross-validation for each model).
+
+| Model | Test MAE | Test RMSE | Test R² |
+|---|---:|---:|---:|
+| XGBoost | 2,881.33 | 4,551.04 | 0.8577 |
+| Random Forest | 2,863.75 | 4,690.72 | 0.8488 |
+| Gradient Boosting | 3,256.52 | 5,048.90 | 0.8248 |
+| Decision Tree | 3,603.57 | 5,642.87 | 0.7812 |
+
+### Selected Model
+
+The tuned XGBoost model was selected as the final model because it achieved the **lowest test RMSE (4,551.04)** and the **highest test R² (0.8577)** among the tuned models.
 
 | Metric | Test Result |
 |---|---:|
-| R² | 0.8525 |
-| MAE | 2,951.70 |
-| RMSE | 4,666.43 |
+| R² | 0.8577 |
+| MAE | 2,881.33 |
+| RMSE | 4,551.04 |
 
-These metrics describe the model's performance on the project's test split. Predictions are estimates and are not guaranteed market prices.
+MAE and RMSE are expressed in the dataset's price units. These metrics describe performance on the held-out test set; predictions are estimates and are not guaranteed market prices.
 
 ## Repository Structure
 
