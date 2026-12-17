@@ -65,7 +65,6 @@ Car_Price_prediction/
 ├── data/
 │   └── vehicles_dataset.csv
 ├── streamlit/
-│   ├── app.py
 │   ├── app2.py
 │   └── Car_price_model/
 │       ├── preprocessor.pkl
@@ -90,7 +89,7 @@ Car_Price_prediction/
    **Windows:**
    ```bash
    python -m venv venv
-   venv\Scripts\activate
+   venv\\Scripts\\activate
    ```
 
    **macOS / Linux:**
@@ -105,16 +104,15 @@ Car_Price_prediction/
    pip install -r requirements.txt
    ```
 
-4. Start the Streamlit app from the `streamlit` directory:
+4. Start the Streamlit app:
 
    ```bash
    cd streamlit
-   streamlit run app.py
+   streamlit run app2.py
    ```
-
-> **Important path note:** The app loads its model files from `car_price_model/...`, while the directory currently stored in this repository is named `Car_price_model`. Windows usually treats these names as equivalent, but Linux-based environments (including typical cloud deployments) are case-sensitive. Make the directory name and the paths in the app match before running in such an environment.
 
 ## Notes
 
 - The Streamlit application uses the exported XGBoost model and fitted preprocessing object; it does not retrain the model when a user makes a prediction.
+- The model files are stored in `streamlit/Car_price_model/`.
 - Streamlit Cloud deployment will be documented after the deployment step is completed.
