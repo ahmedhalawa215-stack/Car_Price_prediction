@@ -2,9 +2,13 @@
 import streamlit as st
 import pandas as pd
 import joblib
+import xgboost as xgb
 
-# Load Model
-model = joblib.load("car_price_model.pkl")
+# Load Model Components
+preprocessor = joblib.load("car_price_model/preprocessor.pkl")
+
+model = xgb.XGBRegressor()
+model.load_model("car_price_model/xgboost_model.json")
 
 # Page Configuration
 st.set_page_config(
@@ -123,7 +127,9 @@ if st.button("Predict Car Price", use_container_width=True):
         'car_age': car_age
     }])
 
-    prediction = model.predict(input_data)[0]
+    transformed_data = preprocessor.transform(input_data)
+
+    prediction = model.predict(transformed_data)[0]
 
     st.success("Prediction Completed!")
 
