@@ -2,7 +2,7 @@
 
 This document outlines the individual contributions of each team member to the Used Car Price Prediction project.
 
-## 1. Data Understanding, Preprocessing & Initial Modeling
+## 1. Ahmed Tamer – Data Understanding, Preprocessing & Initial Modeling
 
 - **Data Understanding:** Explored the dataset and identified its features and target variable.
 - **Exploratory Data Analysis (EDA):** Analyzed data distributions and explored relationships between variables.
