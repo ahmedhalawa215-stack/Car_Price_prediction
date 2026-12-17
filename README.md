@@ -25,7 +25,8 @@ The model predicts a used car's price using vehicle information such as:
 - Vehicle type
 - Paint color
 - State
-- Car age
+- Car age (`car_age`)
+- Average annual mileage (`miles_per_year`), calculated from odometer mileage and car age
 
 The target variable is `price`. The project uses a reproducible sample of 100,000 records from the Craigslist used-vehicles dataset.
 
@@ -46,7 +47,7 @@ The notebook `NoteBooks/car-price-prediction.ipynb` documents the complete workf
 
 1. Importing the required libraries and loading the dataset directly from Hugging Face.
 2. Data understanding and exploratory data analysis (EDA), including statistical summaries and visualizations.
-3. Feature engineering, including deriving car age from the vehicle year.
+3. Feature engineering, using the existing `car_age` feature from the dataset and creating `miles_per_year` by dividing `odometer` by `car_age` (with a minimum denominator of 1).
 4. Splitting the data into training and testing sets.
 5. Data preprocessing using a `ColumnTransformer`, `OneHotEncoder`, and `StandardScaler`.
 6. Training and comparing baseline regression models:
@@ -106,9 +107,21 @@ Car_Price_prediction/
 │   └── vehicles_dataset.csv
 ├── streamlit/
 │   ├── app.py
-│   └── Car_price_model/
-│       ├── preprocessor.pkl
-│       └── xgboost_model.json
+│   ├── model/
+│   │   ├── __init__.py
+│   │   └── predict.py
+│   ├── Car_price_model/
+│   │   ├── preprocessor.pkl
+│   │   └── xgboost_model.json
+│   └── assets/
+│       └── cars/
+│           ├── hero.jpg
+│           ├── mercedes.jpg
+│           ├── bmw.jpg
+│           ├── dodge.jpg
+│           ├── hyundai.jpg
+│           ├── toyota.jpg
+│           └── gmc.jpg
 ├── .gitattributes
 ├── .gitignore
 ├── README.md
@@ -154,7 +167,10 @@ Car_Price_prediction/
 ## Notes
 
 - The Streamlit application uses the exported XGBoost model and fitted preprocessing object; it does not retrain the model when a user makes a prediction.
-- The model files are stored in `streamlit/Car_price_model/`.
+- The exported XGBoost model and fitted preprocessor are stored in `streamlit/Car_price_model/`.
+- Prediction and preprocessing integration code is stored in `streamlit/model/predict.py`.
+- The Streamlit vehicle images, including the hero image and showcase car images, are stored in `streamlit/assets/cars/`.
+- `car_age` is used as a model feature, and `miles_per_year` is calculated during inference using the same feature-engineering formula applied during training.
 - The deployed application is hosted on Streamlit Community Cloud.
 
 ## Contributions
