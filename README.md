@@ -19,7 +19,7 @@ The model predicts a used car's price using vehicle information such as:
 - State
 - Car age
 
-The target variable is `price'. The project uses a sample of 100,000 records from the Craigslist used-vehicles dataset.
+The target variable is `price`. The project uses a sample of 100,000 records from the Craigslist used-vehicles dataset.
 
 ## Dataset
 
