@@ -1,6 +1,14 @@
 # Used Car Price Prediction
 
-A machine learning project that estimates the market price of a used vehicle from its specifications. The project includes an end-to-end regression workflow in a Jupyter Notebook and an interactive Streamlit application powered by a tuned XGBoost model.
+An end-to-end machine learning project that estimates the market price of a used vehicle from its specifications. It includes data analysis, feature engineering, preprocessing, regression model comparison, hyperparameter tuning, and an interactive Streamlit application powered by XGBoost.
+
+## Live Demo
+
+Try the deployed application:
+
+**[CarPrice AI – Used Car Price Prediction](https://carpriceprediction8.streamlit.app/)**
+
+Enter a vehicle's specifications to receive an estimated used-car price. The prediction is an estimate based on the trained model, not a guaranteed market price.
 
 ## Project Overview
 
@@ -115,4 +123,4 @@ Car_Price_prediction/
 
 - The Streamlit application uses the exported XGBoost model and fitted preprocessing object; it does not retrain the model when a user makes a prediction.
 - The model files are stored in `streamlit/Car_price_model/`.
-- Streamlit Cloud deployment will be documented after the deployment step is completed.
+- The deployed application is hosted on Streamlit Community Cloud.
