@@ -22,7 +22,7 @@ This document outlines the individual contributions of each team member to the U
   - Gradient Boosting Regressor
 - **Model Evaluation:** Evaluated model performance using MAE, RMSE, and R².
 - **Baseline Model Comparison:** Compared the initial performance of the different regression algorithms.
-- **Hyperparameter Tuning:** Applied GridSearchCV to optimize model hyperparameters.
+- **Hyperparameter Tuning:** Applied RandomizedSearchCV to search for effective model hyperparameters.
 - **Post-Tuning Evaluation:** Re-evaluated the models after hyperparameter optimization.
 - **Performance Comparison:** Compared tuned and baseline results to identify the best-performing model.
 - **Model Deployment:** Developed an interactive Streamlit web application using the trained XGBoost model to provide used car price predictions.
