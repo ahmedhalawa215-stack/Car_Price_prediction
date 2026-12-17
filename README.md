@@ -105,7 +105,7 @@ Car_Price_prediction/
 ├── data/
 │   └── vehicles_dataset.csv
 ├── streamlit/
-│   ├── app2.py
+│   ├── app.py
 │   └── Car_price_model/
 │       ├── preprocessor.pkl
 │       └── xgboost_model.json
@@ -148,7 +148,7 @@ Car_Price_prediction/
 
    ```bash
    cd streamlit
-   streamlit run app2.py
+   streamlit run app.py
    ```
 
 ## Notes
